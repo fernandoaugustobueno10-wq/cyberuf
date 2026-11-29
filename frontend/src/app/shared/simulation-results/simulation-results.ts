@@ -8,18 +8,15 @@ import {
 import type {
   PhishingScenario,
   ScenarioClassification,
-  ScenarioType,
 } from '../../models/phishing-scenario';
 
 import type {
   SimulationAnswer,
 } from '../../models/simulation-answer';
 
-interface ReviewedAnswer {
-  readonly scenario: PhishingScenario;
-  readonly answer: ScenarioClassification;
-  readonly correct: boolean;
-}
+import {
+  calculateSimulationScore,
+} from '../../utils/simulation-scoring';
 
 @Component({
   selector: 'app-simulation-results',
@@ -35,57 +32,35 @@ export class SimulationResults {
 
   readonly restart = output<void>();
 
-  protected readonly reviewedAnswers = computed(() => {
-    const answersById = new Map(
-      this.answers().map((answer) => [
-        answer.scenarioId,
-        answer.classification,
-      ]),
-    );
+  private readonly score = computed(() =>
+    calculateSimulationScore(
+      this.scenarios(),
+      this.answers(),
+    ),
+  );
 
-    const reviewed: ReviewedAnswer[] = [];
-
-    for (const scenario of this.scenarios()) {
-      const answer = answersById.get(scenario.id);
-
-      if (
-        answer !== 'legitimate' &&
-        answer !== 'suspicious'
-      ) {
-        continue;
-      }
-
-      reviewed.push({
-        scenario,
-        answer,
-        correct: answer === scenario.classification,
-      });
-    }
-
-    return reviewed;
-  });
+  protected readonly reviewedAnswers = computed(
+    () => this.score().reviewedAnswers,
+  );
 
   protected readonly total = computed(
-    () => this.scenarios().length,
+    () => this.score().total,
   );
 
   protected readonly correct = computed(
-    () =>
-      this.reviewedAnswers().filter(
-        (item) => item.correct,
-      ).length,
+    () => this.score().correct,
   );
 
   protected readonly incorrect = computed(
-    () => this.reviewedAnswers().length - this.correct(),
+    () => this.score().incorrect,
   );
 
-  protected readonly percentage = computed(() =>
-    this.total() === 0
-      ? 0
-      : Math.round(
-          (this.correct() / this.total()) * 100,
-        ),
+  protected readonly percentage = computed(
+    () => this.score().percentage,
+  );
+
+  protected readonly categories = computed(
+    () => this.score().categories,
   );
 
   protected readonly performanceMessage = computed(() => {
@@ -104,41 +79,6 @@ export class SimulationResults {
     }
 
     return 'Revise os conceitos e tente novamente.';
-  });
-
-  protected readonly categories = computed(() => {
-    const types: readonly {
-      type: ScenarioType;
-      label: string;
-    }[] = [
-      { type: 'email', label: 'E-mails' },
-      { type: 'message', label: 'Mensagens' },
-      { type: 'website', label: 'Páginas web' },
-    ];
-
-    return types.map(({ type, label }) => {
-      const scenarios = this.scenarios().filter(
-        (scenario) => scenario.type === type,
-      );
-
-      const correct = this.reviewedAnswers().filter(
-        (item) =>
-          item.scenario.type === type &&
-          item.correct,
-      ).length;
-
-      const total = scenarios.length;
-
-      return {
-        label,
-        correct,
-        total,
-        percentage:
-          total === 0
-            ? 0
-            : Math.round((correct / total) * 100),
-      };
-    });
   });
 
   protected classificationLabel(
