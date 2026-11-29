@@ -1,0 +1,147 @@
+<aside class="sidebar">
+  <a
+    class="brand"
+    routerLink="/"
+    aria-label="CyberUF - Página inicial"
+  >
+    <div class="brand-icon">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <div class="brand-text">
+      <span class="brand-name">
+        Cyber<span>UF</span>
+      </span>
+
+      <span class="brand-subtitle">
+        Segurança digital
+      </span>
+    </div>
+  </a>
+
+  <div class="navigation">
+    <span class="section-label">PLATAFORMA</span>
+
+    <nav aria-label="Navegação principal">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m3 10 9-7 9 7v10H3z"/>
+          <path d="M9 20v-7h6v7"/>
+        </svg>
+
+        <span>Início</span>
+      </a>
+
+      <a
+        routerLink="/simulador"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+
+        <span>Simulador</span>
+      </a>
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 3v18h18"/>
+          <path d="M8 16v-4"/>
+          <path d="M13 16V8"/>
+          <path d="M18 16V5"/>
+        </svg>
+
+        <span>Dashboard</span>
+      </a>
+
+      <a
+        routerLink="/aprendizado"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2z"/>
+          <path d="M12 6v15"/>
+        </svg>
+
+        <span>Aprendizado</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="academic-info">
+      <span class="academic-label">
+        PROJETO ACADÊMICO
+      </span>
+
+      <strong>Engenharia de Software I</strong>
+      <span>TADS — UFPR</span>
+      <span>Curitiba, 2026</span>
+    </div>
+
+    <span class="version">
+      CyberUF · v0.1.0
+    </span>
+  </div>
+</aside>

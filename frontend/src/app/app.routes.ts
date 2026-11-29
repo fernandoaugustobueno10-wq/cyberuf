@@ -1,0 +1,32 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () =>
+      import('./pages/home/home').then((m) => m.Home),
+    title: 'Início | CyberUF',
+  },
+  {
+    path: 'simulador',
+    loadComponent: () =>
+      import('./pages/simulator/simulator').then((m) => m.Simulator),
+    title: 'Simulador | CyberUF',
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
+    title: 'Dashboard | CyberUF',
+  },
+  {
+    path: 'aprendizado',
+    loadComponent: () =>
+      import('./pages/education/education').then((m) => m.Education),
+    title: 'Aprendizado | CyberUF',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];
