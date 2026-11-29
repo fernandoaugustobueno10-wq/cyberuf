@@ -101,6 +101,11 @@ public class SecurityConfig {
                 )
             );
 
+        http.addFilterBefore(
+            new LoginRequestFilter(),
+            org.springframework.security.web.csrf.CsrfFilter.class
+        );
+
         return http.build();
     }
 
