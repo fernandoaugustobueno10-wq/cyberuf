@@ -1,22 +1,277 @@
 <section class="page-header">
   <span class="page-eyebrow">
-    Pesquisa acadêmica
+    Indicadores de segurança digital
   </span>
 
   <h1>Dashboard de Conscientização</h1>
 
   <p>
-    Indicadores relacionados à proteção de dados
-    pessoais, aos hábitos de segurança digital
-    e ao reconhecimento de phishing.
+    Acompanhe seu desempenho no simulador e os
+    indicadores da pesquisa sobre segurança digital
+    no ambiente universitário.
   </p>
 </section>
 
-<section class="panel">
-  <h2>Indicadores da pesquisa</h2>
+<section class="dashboard-section">
+  <div class="section-heading">
+    <span class="page-eyebrow">
+      Desempenho individual
+    </span>
 
-  <p>
-    Os resultados serão disponibilizados após
-    a consolidação dos dados do questionário acadêmico.
-  </p>
+    <h2>Seu desempenho no simulador</h2>
+
+    <p>
+      Resultados do último treinamento concluído
+      durante a sessão atual.
+    </p>
+  </div>
+
+  @if (result(); as sessionResult) {
+    <div class="statistics-grid">
+      <article class="statistic-card">
+        <div class="statistic-icon">
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true">
+            <path d="M3 3v18h18M8 16v-4M13 16V8M18 16V5"/>
+          </svg>
+        </div>
+
+        <span>Aproveitamento</span>
+
+        <strong data-testid="percentage">
+          {{ sessionResult.percentage }}%
+        </strong>
+
+        <p>Percentual de respostas corretas</p>
+      </article>
+
+      <article class="statistic-card">
+        <div class="statistic-icon success">
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+          </svg>
+        </div>
+
+        <span>Acertos</span>
+
+        <strong
+          class="success"
+          data-testid="correct"
+        >
+          {{ sessionResult.correct }}
+        </strong>
+
+        <p>Situações identificadas corretamente</p>
+      </article>
+
+      <article class="statistic-card">
+        <div class="statistic-icon danger">
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m9 9 6 6m0-6-6 6"/>
+          </svg>
+        </div>
+
+        <span>Erros</span>
+
+        <strong
+          class="danger"
+          data-testid="incorrect"
+        >
+          {{ sessionResult.incorrect }}
+        </strong>
+
+        <p>Situações que precisam de revisão</p>
+      </article>
+
+      <article class="statistic-card">
+        <div class="statistic-icon">
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true">
+            <rect x="5" y="4"
+              width="14" height="17" rx="2"/>
+            <path d="M9 9h6M9 13h6M9 17h6"/>
+          </svg>
+        </div>
+
+        <span>Cenários respondidos</span>
+
+        <strong data-testid="total">
+          {{ sessionResult.total }}
+        </strong>
+
+        <p>Total de situações analisadas</p>
+      </article>
+    </div>
+
+    <section class="dashboard-panel">
+      <h3>Desempenho por formato</h3>
+
+      <p>
+        Identifique os tipos de situação em que
+        você apresentou maior facilidade ou dificuldade.
+      </p>
+
+      <div class="category-list">
+        @for (
+          category of sessionResult.categories;
+          track category.label
+        ) {
+          <div class="category-item">
+            <div class="category-heading">
+              <strong>{{ category.label }}</strong>
+
+              <span>
+                {{ category.correct }}/{{ category.total }}
+                acertos
+              </span>
+            </div>
+
+            <progress
+              [value]="category.percentage"
+              max="100"
+              [attr.aria-label]="category.label"
+            ></progress>
+
+            <span class="category-percentage">
+              {{ category.percentage }}%
+            </span>
+          </div>
+        }
+      </div>
+
+      <a
+        routerLink="/simulador"
+        class="primary-button"
+      >
+        Realizar novo treinamento
+      </a>
+    </section>
+  } @else {
+    <section
+      class="empty-panel"
+      data-testid="empty-session"
+    >
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true">
+          <path d="M3 3v18h18M8 16v-4M13 16V8M18 16V5"/>
+        </svg>
+      </div>
+
+      <h3>Nenhum treinamento concluído</h3>
+
+      <p>
+        Complete o simulador de phishing para
+        visualizar seus indicadores de desempenho.
+      </p>
+
+      <a
+        routerLink="/simulador"
+        class="primary-button"
+        data-testid="start-training"
+      >
+        Iniciar treinamento
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  }
+</section>
+
+<section class="dashboard-section">
+  <div class="section-heading">
+    <span class="page-eyebrow">
+      Pesquisa acadêmica
+    </span>
+
+    <h2>Indicadores de conscientização</h2>
+
+    <p>
+      Indicadores relacionados ao conhecimento e
+      aos hábitos de segurança digital no ensino superior.
+    </p>
+  </div>
+
+  <div class="statistics-grid">
+    @for (
+      indicator of researchIndicators;
+      track indicator.label
+    ) {
+      <article class="statistic-card research-card">
+        <span class="pending-label">
+          Aguardando dados
+        </span>
+
+        <strong aria-label="Dado indisponível">
+          —
+        </strong>
+
+        <h3>{{ indicator.label }}</h3>
+
+        <p>{{ indicator.description }}</p>
+      </article>
+    }
+  </div>
+
+  <section class="information-panel">
+    <svg viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7h.01"/>
+    </svg>
+
+    <div>
+      <h3>Sobre os resultados da pesquisa</h3>
+
+      <p>
+        Os indicadores acadêmicos serão disponibilizados
+        após a consolidação das respostas do questionário.
+        Nenhum dado estatístico fictício é apresentado
+        como resultado da pesquisa.
+      </p>
+    </div>
+  </section>
+</section>
+
+<section class="information-panel">
+  <svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    aria-hidden="true">
+    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </svg>
+
+  <div>
+    <h3>Privacidade dos resultados</h3>
+
+    <p>
+      O desempenho individual permanece apenas na
+      memória da aplicação durante a sessão atual.
+      Nenhuma informação pessoal é solicitada ou
+      enviada a servidores pelo simulador.
+    </p>
+  </div>
 </section>

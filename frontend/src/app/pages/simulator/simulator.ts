@@ -1,8 +1,15 @@
-import { Component, computed, signal } from '@angular/core';
-
-import { PHISHING_SCENARIOS } from '../../data/phishing-scenarios';
+import {
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 
 import {
+  PHISHING_SCENARIOS,
+} from '../../data/phishing-scenarios';
+
+import type {
   PhishingScenario,
   ScenarioClassification,
   ScenarioType,
@@ -20,6 +27,10 @@ import {
   SimulationResults,
 } from '../../shared/simulation-results/simulation-results';
 
+import {
+  SimulationSession,
+} from '../../services/simulation-session';
+
 type SimulationStatus = 'idle' | 'running' | 'completed';
 
 @Component({
@@ -32,6 +43,10 @@ type SimulationStatus = 'idle' | 'running' | 'completed';
   styleUrl: './simulator.css',
 })
 export class Simulator {
+  private readonly session = inject(
+    SimulationSession,
+  );
+
   protected readonly scenarios =
     signal<readonly PhishingScenario[]>(PHISHING_SCENARIOS);
 
@@ -121,6 +136,11 @@ export class Simulator {
     const nextIndex = this.currentIndex() + 1;
 
     if (nextIndex >= this.totalScenarios()) {
+      this.session.saveResult(
+        this.scenarios(),
+        this.answers(),
+      );
+
       this.status.set('completed');
       return;
     }
