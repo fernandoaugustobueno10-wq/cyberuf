@@ -10,7 +10,7 @@
   background:
     radial-gradient(
       ellipse at top,
-      rgba(54, 215, 189, 0.06),
+      var(--accent-soft),
       transparent 60%
     ),
     var(--surface);
@@ -20,15 +20,10 @@
 }
 
 .intro-icon {
-  display: grid;
-  place-items: center;
   width: 84px;
   height: 84px;
   margin-bottom: 26px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
   border-radius: 22px;
-  color: var(--accent);
 }
 
 .intro-icon svg {
@@ -38,35 +33,33 @@
 
 .intro-panel h2 {
   margin-bottom: 16px;
-  color: var(--text);
   font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.7px;
 }
 
 .intro-description {
   max-width: 640px;
   color: var(--muted);
-  font-size: 15px;
   line-height: 1.8;
+}
+
+.simulation-info,
+.instructions {
+  width: 100%;
+  max-width: 560px;
 }
 
 .simulation-info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  max-width: 560px;
   margin-block: 32px;
   padding: 24px 12px;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 12px;
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 0 12px;
+  padding-inline: 12px;
 }
 
 .info-item + .info-item {
@@ -76,17 +69,15 @@
 .info-item strong {
   color: var(--accent);
   font-size: 28px;
-  line-height: 1.3;
 }
 
-.info-item span {
+.info-item span,
+.classification-button span {
   color: var(--muted);
   font-size: 13px;
 }
 
 .instructions {
-  width: 100%;
-  max-width: 560px;
   margin-bottom: 32px;
   padding: 24px;
   background: var(--surface-raised);
@@ -101,8 +92,7 @@
 }
 
 .instructions ol {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 12px;
   margin: 0;
   padding-left: 22px;
@@ -115,44 +105,21 @@
   font-weight: 700;
 }
 
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  min-height: 48px;
-  padding: 12px 24px;
-  background: var(--accent);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--background);
-  font-size: 14px;
-  font-weight: 700;
-  transition: background-color 150ms ease;
-}
-
-.primary-button:hover {
-  background: #76e4d2;
-}
-
 .simulation-progress {
   margin-bottom: 26px;
   padding: 22px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
 }
 
-.progress-header {
+.progress-header,
+.progress-description {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
 }
 
-.progress-header strong {
-  font-size: 15px;
+.progress-header {
+  margin-bottom: 14px;
 }
 
 .progress-header span {
@@ -160,37 +127,7 @@
   font-size: 13px;
 }
 
-progress {
-  display: block;
-  width: 100%;
-  height: 9px;
-  overflow: hidden;
-  appearance: none;
-  background: var(--border);
-  border: none;
-  border-radius: 20px;
-  accent-color: var(--accent);
-}
-
-progress::-webkit-progress-bar {
-  background: var(--border);
-  border-radius: 20px;
-}
-
-progress::-webkit-progress-value {
-  background: var(--accent);
-  border-radius: 20px;
-}
-
-progress::-moz-progress-bar {
-  background: var(--accent);
-  border-radius: 20px;
-}
-
 .progress-description {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   margin-top: 10px;
   color: var(--muted);
   font-size: 12px;
@@ -206,6 +143,7 @@ progress::-moz-progress-bar {
 .scenario-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
   padding: 22px 26px;
   background: var(--surface-raised);
@@ -213,15 +151,8 @@ progress::-moz-progress-bar {
 }
 
 .scenario-type-icon {
-  display: grid;
-  place-items: center;
   width: 46px;
   height: 46px;
-  flex-shrink: 0;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
-  color: var(--accent);
 }
 
 .scenario-type-icon svg {
@@ -230,11 +161,11 @@ progress::-moz-progress-bar {
 }
 
 .scenario-header h2 {
-  margin-bottom: 3px;
   font-size: 18px;
 }
 
-.scenario-header p {
+.scenario-header p,
+.field-label {
   color: var(--muted);
   font-size: 12px;
 }
@@ -247,56 +178,38 @@ progress::-moz-progress-bar {
   border-radius: 6px;
   color: var(--accent);
   font-size: 11px;
-  font-weight: 600;
+}
+
+.scenario-body,
+.scenario-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .scenario-body {
-  display: flex;
-  flex-direction: column;
   gap: 22px;
   padding: 28px;
 }
 
 .scenario-field {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-  min-width: 0;
 }
 
-.field-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.field-value {
-  color: var(--text);
-  font-size: 15px;
+:is(.field-value, .displayed-url, .message-content) {
   overflow-wrap: anywhere;
 }
 
 .displayed-url {
   display: block;
   padding: 12px 14px;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
   font-size: 13px;
-  overflow-wrap: anywhere;
 }
 
 .message-content {
   padding: 24px;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  font-size: 15px;
   line-height: 1.9;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .classification-section {
@@ -308,7 +221,8 @@ progress::-moz-progress-bar {
   font-size: clamp(20px, 3vw, 24px);
 }
 
-.classification-section > p {
+.classification-section > p,
+.answer-panel p {
   color: var(--muted);
   font-size: 14px;
 }
@@ -327,13 +241,7 @@ progress::-moz-progress-bar {
   gap: 10px;
   min-height: 160px;
   padding: 24px 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
   text-align: center;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
 }
 
 .classification-button svg {
@@ -345,57 +253,49 @@ progress::-moz-progress-bar {
   font-size: 18px;
 }
 
-.classification-button span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .legitimate {
-  color: var(--success);
+  --answer-color: var(--success);
+  --answer-background: rgba(74, 222, 128, 0.07);
 }
 
 .suspicious {
-  color: var(--danger);
+  --answer-color: var(--danger);
+  --answer-background: rgba(248, 113, 113, 0.07);
 }
 
-.legitimate:not(:disabled):hover,
-.legitimate.selected {
-  background: rgba(74, 222, 128, 0.07);
-  border-color: var(--success);
+.classification-button {
+  color: var(--answer-color);
 }
 
-.suspicious:not(:disabled):hover,
-.suspicious.selected {
-  background: rgba(248, 113, 113, 0.07);
-  border-color: var(--danger);
+.classification-button:is(:not(:disabled):hover, .selected) {
+  background: var(--answer-background);
+  border-color: var(--answer-color);
 }
 
 .classification-button:disabled:not(.selected) {
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
-.answer-panel {
+.answer-panel,
+.security-notice {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 24px;
   padding: 24px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: 12px;
 }
 
-.answer-panel h3 {
+.answer-panel {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.answer-panel h3,
+.security-notice strong {
+  display: block;
   margin-bottom: 8px;
   color: var(--accent);
-  font-size: 17px;
-}
-
-.answer-panel p {
-  color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .answer-panel strong {
@@ -403,14 +303,9 @@ progress::-moz-progress-bar {
 }
 
 .security-notice {
-  display: flex;
+  flex-wrap: nowrap;
   align-items: flex-start;
   gap: 14px;
-  margin-top: 28px;
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
 }
 
 .security-notice svg {
@@ -420,32 +315,10 @@ progress::-moz-progress-bar {
   color: var(--accent);
 }
 
-.security-notice strong {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--accent);
-  font-size: 14px;
-}
-
 .security-notice p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
-}
-
-.completion-count {
-  margin-top: 28px;
-  color: var(--accent);
-  font-size: 54px;
-  font-weight: 750;
-}
-
-.completed-panel > p {
-  color: var(--muted);
-}
-
-.completed-panel .primary-button {
-  margin-top: 28px;
 }
 
 @media (max-width: 600px) {
@@ -479,16 +352,9 @@ progress::-moz-progress-bar {
     font-size: 11px;
   }
 
-  .instructions {
-    padding: 18px;
-  }
-
-  .scenario-header,
-  .scenario-body {
-    padding: 20px;
-  }
-
-  .message-content {
+  :is(.instructions, .scenario-header,
+  .scenario-body, .message-content,
+  .simulation-progress, .answer-panel) {
     padding: 18px;
   }
 
@@ -499,13 +365,5 @@ progress::-moz-progress-bar {
 
   .classification-button {
     min-height: 130px;
-  }
-
-  .primary-button {
-    width: 100%;
-  }
-
-  .simulation-progress {
-    padding: 18px;
   }
 }

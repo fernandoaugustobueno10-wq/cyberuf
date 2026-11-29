@@ -39,7 +39,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   min-height: 100dvh;
   margin: 0;
   background: var(--background);
@@ -130,6 +129,107 @@ button:disabled {
 
 .panel p {
   color: var(--muted);
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.button-primary, .primary-button, .button-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.button-primary, .primary-button) {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.button-primary, .primary-button):hover {
+  background: #76e4d2;
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.module-icon, .intro-icon, .scenario-type-icon,
+.content-icon, .banner-icon, .privacy-icon) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  color: var(--accent);
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.module-card, .about-item, .simulation-progress,
+.classification-button, .security-notice,
+.education-card, .empty-content, .practice-panel,
+.references-panel, .search-container) {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.displayed-url, .message-content,
+.simulation-info, .references-list a) {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+:is(app-home, app-simulator, app-education)
+:is(.privacy-panel, .answer-panel, .recommendations) {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+}
+
+app-simulator progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--border);
+  border: 0;
+  border-radius: 20px;
+  accent-color: var(--accent);
+}
+
+app-simulator progress::-webkit-progress-bar {
+  background: var(--border);
+  border-radius: 20px;
+}
+
+app-simulator progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+app-simulator progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+@media (max-width: 650px) {
+  :is(app-home, app-simulator, app-education)
+  :is(.button-primary, .primary-button, .button-secondary) {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
