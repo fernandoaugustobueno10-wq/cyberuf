@@ -1,0 +1,173 @@
+<section class="history" aria-labelledby="history-title">
+
+  <header class="history-header">
+    <div>
+      <span class="page-eyebrow">
+        MEU DESEMPENHO
+      </span>
+
+      <h2 id="history-title">
+        Histórico de treinamentos
+      </h2>
+
+      <p>
+        Acompanhe os resultados dos seus treinamentos
+        concluídos no CyberUF.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="secondary-button"
+      [disabled]="!view() || view()?.loading"
+      (click)="atualizar()"
+    >
+      Atualizar
+    </button>
+  </header>
+
+  @if (view(); as state) {
+
+    @if (state.loading) {
+
+      <div class="history-panel" role="status">
+        Carregando histórico...
+      </div>
+
+    } @else if (state.error) {
+
+      <div class="history-panel" role="alert">
+        <p>{{ state.error }}</p>
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="atualizar()"
+        >
+          Tentar novamente
+        </button>
+      </div>
+
+    } @else if (state.data; as data) {
+
+      <div class="history-panel">
+
+        @if (data.resultados.length === 0) {
+
+          <h3>Nenhum treinamento nesta página</h3>
+
+          <p>
+            Realize um treinamento para acompanhar
+            seu desempenho ao longo do tempo.
+          </p>
+
+          <a
+            routerLink="/simulador"
+            class="primary-link"
+          >
+            Iniciar treinamento
+          </a>
+
+        } @else {
+
+          <div class="table-wrapper">
+
+            <table>
+              <caption>
+                Seus resultados registrados
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Versão</th>
+                  <th scope="col">Acertos</th>
+                  <th scope="col">Erros</th>
+                  <th scope="col">Aproveitamento</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (
+                  result of data.resultados;
+                  track result.id
+                ) {
+
+                  <tr>
+                    <td>
+                      {{ formatDate(result.concluidoEm) }}
+                    </td>
+
+                    <td>{{ result.versao }}</td>
+
+                    <td class="correct">
+                      {{ result.acertos }}/{{ result.total }}
+                    </td>
+
+                    <td class="incorrect">
+                      {{ result.erros }}
+                    </td>
+
+                    <td>
+                      <div class="score">
+                        <strong>
+                          {{ result.percentual }}%
+                        </strong>
+
+                        <progress
+                          max="100"
+                          [value]="result.percentual"
+                          aria-label="Aproveitamento"
+                        ></progress>
+                      </div>
+                    </td>
+                  </tr>
+                }
+
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <div class="pagination">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="pagina() === 0"
+            (click)="anterior()"
+          >
+            Anterior
+          </button>
+
+          <span aria-live="polite">
+            Página {{ pagina() + 1 }}
+          </span>
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="!data.temProxima"
+            (click)="proxima()"
+          >
+            Próxima
+          </button>
+
+        </div>
+      </div>
+    }
+
+  } @else {
+
+    <div class="history-panel" role="status">
+      Carregando histórico...
+    </div>
+  }
+
+  <p class="privacy-note">
+    Seu histórico é individual. Os indicadores
+    institucionais utilizam resultados agregados.
+  </p>
+
+</section>

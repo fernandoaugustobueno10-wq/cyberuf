@@ -1,3 +1,4 @@
+import { TrainingHistory } from '../../shared/training-history/training-history';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -17,7 +18,7 @@ import { AuthSession } from '../../services/auth-session';
 
 @Component({
   selector: 'app-login',
-  imports: [
+  imports: [TrainingHistory, 
     ReactiveFormsModule,
     RouterLink
   ],
