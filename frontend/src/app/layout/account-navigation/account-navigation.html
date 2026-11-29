@@ -1,0 +1,87 @@
+<section
+  class="account-navigation"
+  aria-label="Conta do usuario"
+>
+  <span class="section-label">MINHA CONTA</span>
+
+  @if (session.loading()) {
+    <p class="session-status" role="status">
+      Verificando sessao...
+    </p>
+  } @else if (session.profile(); as user) {
+    <div class="account-card">
+      <div class="account-avatar" aria-hidden="true">
+        {{ user.email.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="account-details">
+        <strong class="account-email">
+          {{ user.email }}
+        </strong>
+
+        <span class="institution">
+          {{ user.instituicao.sigla }} -
+          {{
+            user.instituicao.categoria === 'PUBLICA'
+              ? 'Publica'
+              : 'Privada'
+          }}
+        </span>
+
+        <span class="session-status authenticated">
+          Sessao ativa
+        </span>
+      </div>
+    </div>
+
+    <a
+      routerLink="/login"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      class="account-link"
+    >
+      Minha conta
+    </a>
+
+    <button
+      type="button"
+      class="logout-button"
+      [disabled]="session.pending()"
+      (click)="logout()"
+    >
+      {{ session.pending() ? 'Saindo...' : 'Sair da conta' }}
+    </button>
+
+    @if (session.error()) {
+      <p class="account-error" role="alert">
+        {{ session.error() }}
+      </p>
+    }
+  } @else {
+    <p class="session-status">
+      {{
+        session.status() === 'unavailable'
+          ? 'Servidor indisponivel'
+          : 'Modo visitante'
+      }}
+    </p>
+
+    <a
+      routerLink="/login"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      class="account-link"
+    >
+      Entrar
+    </a>
+
+    <a
+      routerLink="/cadastro"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      class="register-link"
+    >
+      Criar conta
+    </a>
+  }
+</section>
