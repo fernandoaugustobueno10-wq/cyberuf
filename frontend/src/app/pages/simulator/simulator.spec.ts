@@ -121,8 +121,15 @@ describe('Simulator', () => {
     expect(element.textContent)
       .toContain('Treinamento concluído!');
 
-    expect(element.querySelector('.completion-count')?.textContent)
-      .toMatch(/10\s*\/\s*10/);
+    expect(
+      element.querySelector('app-simulation-results'),
+    ).toBeTruthy();
+
+    expect(
+      element
+        .querySelector('[data-testid="percentage"]')
+        ?.textContent?.trim(),
+    ).toBe('50%');
   });
 
   it('should reset the simulation', () => {

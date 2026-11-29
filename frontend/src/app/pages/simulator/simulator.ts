@@ -8,18 +8,26 @@ import {
   ScenarioType,
 } from '../../models/phishing-scenario';
 
-import { EducationalFeedback } from '../../shared/educational-feedback/educational-feedback';
+import type {
+  SimulationAnswer,
+} from '../../models/simulation-answer';
+
+import {
+  EducationalFeedback,
+} from '../../shared/educational-feedback/educational-feedback';
+
+import {
+  SimulationResults,
+} from '../../shared/simulation-results/simulation-results';
 
 type SimulationStatus = 'idle' | 'running' | 'completed';
 
-interface SimulationAnswer {
-  readonly scenarioId: number;
-  readonly classification: ScenarioClassification;
-}
-
 @Component({
   selector: 'app-simulator',
-  imports: [EducationalFeedback],
+  imports: [
+    EducationalFeedback,
+    SimulationResults,
+  ],
   templateUrl: './simulator.html',
   styleUrl: './simulator.css',
 })

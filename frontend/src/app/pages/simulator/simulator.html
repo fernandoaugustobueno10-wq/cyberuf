@@ -73,8 +73,8 @@
         </li>
 
         <li>
-          Avance para o próximo cenário até concluir
-          o treinamento.
+          Avance pelos cenários e confira seu
+          desempenho ao final do treinamento.
         </li>
       </ol>
     </div>
@@ -310,7 +310,7 @@
           (click)="nextScenario()"
         >
           @if (currentIndex() + 1 === totalScenarios()) {
-            Finalizar treinamento
+            Ver resultado
           } @else {
             Próximo cenário
           }
@@ -323,44 +323,11 @@
 }
 
 @if (status() === 'completed') {
-  <section class="intro-panel completed-panel">
-    <div class="intro-icon">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="9"/>
-        <path d="m8 12 3 3 5-6"/>
-      </svg>
-    </div>
-
-    <h2>Treinamento concluído!</h2>
-
-    <p class="intro-description">
-      Você analisou todos os cenários do treinamento
-      de conscientização em segurança digital.
-    </p>
-
-    <div class="completion-count">
-      {{ answers().length }} / {{ totalScenarios() }}
-    </div>
-
-    <p>Cenários respondidos</p>
-
-    <button
-      type="button"
-      class="primary-button"
-      data-testid="reset"
-      (click)="resetSimulation()"
-    >
-      Realizar novo treinamento
-    </button>
-  </section>
+  <app-simulation-results
+    [scenarios]="scenarios()"
+    [answers]="answers()"
+    (restart)="resetSimulation()"
+  ></app-simulation-results>
 }
 
 <section class="security-notice">

@@ -1,0 +1,206 @@
+<section class="results-panel">
+  <span class="page-eyebrow">
+    Resultado do treinamento
+  </span>
+
+  <h2>Treinamento concluído!</h2>
+
+  <p class="description">
+    Confira seu desempenho na identificação
+    de situações de phishing.
+  </p>
+
+  <div class="score-ring">
+    <svg
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+    >
+      <circle
+        class="ring-background"
+        cx="60"
+        cy="60"
+        r="50"
+        pathLength="100"
+      />
+
+      <circle
+        class="ring-progress"
+        cx="60"
+        cy="60"
+        r="50"
+        pathLength="100"
+        [attr.stroke-dasharray]="percentage() + ' 100'"
+        transform="rotate(-90 60 60)"
+      />
+    </svg>
+
+    <div class="score-content">
+      <strong data-testid="percentage">
+        {{ percentage() }}%
+      </strong>
+
+      <span>Aproveitamento</span>
+    </div>
+  </div>
+
+  <h3 class="performance-message">
+    {{ performanceMessage() }}
+  </h3>
+
+  <div class="statistics">
+    <div class="statistic">
+      <strong
+        class="correct-value"
+        data-testid="correct-count"
+      >
+        {{ correct() }}
+      </strong>
+
+      <span>Acertos</span>
+    </div>
+
+    <div class="statistic">
+      <strong
+        class="incorrect-value"
+        data-testid="incorrect-count"
+      >
+        {{ incorrect() }}
+      </strong>
+
+      <span>Erros</span>
+    </div>
+
+    <div class="statistic">
+      <strong data-testid="total-count">
+        {{ total() }}
+      </strong>
+
+      <span>Cenários</span>
+    </div>
+  </div>
+
+  <p class="result-notice">
+    Este resultado representa apenas seu desempenho
+    neste treinamento educativo. Não constitui uma
+    certificação de conhecimento em segurança digital.
+  </p>
+</section>
+
+<section class="panel category-panel">
+  <span class="page-eyebrow">
+    Análise de desempenho
+  </span>
+
+  <h2>Desempenho por categoria</h2>
+
+  <p>
+    Identifique os formatos em que você apresentou
+    maior facilidade ou dificuldade.
+  </p>
+
+  <div class="category-list">
+    @for (category of categories(); track category.label) {
+      <div class="category-item">
+        <div class="category-heading">
+          <strong>{{ category.label }}</strong>
+
+          <span>
+            {{ category.correct }}/{{ category.total }}
+            acertos
+          </span>
+        </div>
+
+        <progress
+          [value]="category.percentage"
+          max="100"
+          [attr.aria-label]="category.label"
+        ></progress>
+
+        <span class="category-percentage">
+          {{ category.percentage }}%
+        </span>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="panel review-panel">
+  <span class="page-eyebrow">
+    Revisão educativa
+  </span>
+
+  <h2>Revise suas respostas</h2>
+
+  <p>
+    Selecione um cenário para conferir a classificação
+    correta e a orientação recomendada.
+  </p>
+
+  <div class="review-list">
+    @for (item of reviewedAnswers(); track item.scenario.id) {
+      <details
+        class="review-item"
+        [class.correct]="item.correct"
+        [class.incorrect]="!item.correct"
+      >
+        <summary>
+          <span
+            class="review-status"
+            aria-hidden="true"
+          >
+            {{ item.correct ? '✓' : '×' }}
+          </span>
+
+          <span class="review-title">
+            {{ item.scenario.title }}
+          </span>
+
+          <span class="review-label">
+            {{ item.correct ? 'Acerto' : 'Erro' }}
+          </span>
+        </summary>
+
+        <div class="review-content">
+          <div class="review-classifications">
+            <p>
+              Sua resposta:
+              <strong>
+                {{ classificationLabel(item.answer) }}
+              </strong>
+            </p>
+
+            <p>
+              Classificação correta:
+              <strong>
+                {{
+                  classificationLabel(
+                    item.scenario.classification
+                  )
+                }}
+              </strong>
+            </p>
+          </div>
+
+          <h3>Explicação</h3>
+
+          <p>{{ item.scenario.explanation }}</p>
+
+          <h3>Conduta recomendada</h3>
+
+          <p>{{ item.scenario.recommendation }}</p>
+        </div>
+      </details>
+    }
+  </div>
+</section>
+
+<div class="result-actions">
+  <button
+    type="button"
+    class="restart-button"
+    data-testid="reset"
+    (click)="restart.emit()"
+  >
+    Realizar novo treinamento
+  </button>
+</div>
