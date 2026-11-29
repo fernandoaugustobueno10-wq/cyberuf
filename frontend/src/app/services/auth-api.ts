@@ -5,7 +5,9 @@ import { Observable, map, switchMap } from 'rxjs';
 import type {
   InstitutionOption,
   RegistrationRequest,
-  RegistrationResponse
+  RegistrationResponse,
+  LoginRequest,
+  UserProfile
 } from '../models/account-api';
 
 @Injectable({
@@ -35,6 +37,51 @@ export class AuthApi {
           }
         )
       )
+    );
+  }
+
+  login(request: LoginRequest): Observable<void> {
+    const body = new URLSearchParams({
+      email: request.email.trim().toLowerCase(),
+      password: request.password
+    }).toString();
+
+    return this.getCsrfToken().pipe(
+      switchMap(token =>
+        this.http.post<void>(
+          '/api/auth/login',
+          body,
+          {
+            headers: {
+              'Content-Type':
+                'application/x-www-form-urlencoded',
+              'X-CSRF-TOKEN': token
+            }
+          }
+        )
+      )
+    );
+  }
+
+  logout(): Observable<void> {
+    return this.getCsrfToken().pipe(
+      switchMap(token =>
+        this.http.post<void>(
+          '/api/auth/logout',
+          null,
+          {
+            headers: {
+              'X-CSRF-TOKEN': token
+            }
+          }
+        )
+      )
+    );
+  }
+
+  getProfile(): Observable<UserProfile> {
+    return this.http.get<UserProfile>(
+      '/api/usuarios/me'
     );
   }
 

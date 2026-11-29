@@ -16,3 +16,15 @@ export interface RegistrationRequest {
 export interface RegistrationResponse {
   readonly mensagem: string;
 }
+
+export interface LoginRequest {
+  readonly email: string;
+  readonly password: string;
+}
+
+export interface UserProfile {
+  readonly id: string;
+  readonly email: string;
+  readonly instituicao: InstitutionOption;
+  readonly criadoEm: string;
+}

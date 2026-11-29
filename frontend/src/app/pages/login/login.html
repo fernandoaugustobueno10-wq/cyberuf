@@ -1,0 +1,202 @@
+<section class="login-page">
+  <header class="page-header">
+    <span class="page-eyebrow">CYBERUF · CONTA</span>
+
+    <h1>Minha conta</h1>
+
+    <p>
+      Acesse sua conta e continue desenvolvendo
+      suas habilidades em segurança digital.
+    </p>
+  </header>
+
+  <div class="login-layout">
+    <div class="login-card">
+
+      @if (loading()) {
+        <p role="status">
+          Verificando sua sessão...
+        </p>
+      } @else if (profile(); as user) {
+        <div class="profile">
+          <div class="profile-icon" aria-hidden="true">
+            ✓
+          </div>
+
+          <span class="session-label">
+            Sessão autenticada
+          </span>
+
+          <h2>Bem-vindo ao CyberUF</h2>
+
+          <dl class="profile-details">
+            <div>
+              <dt>E-mail</dt>
+              <dd>{{ user.email }}</dd>
+            </div>
+
+            <div>
+              <dt>Instituição de ensino</dt>
+              <dd>{{ user.instituicao.nome }}</dd>
+            </div>
+
+            <div>
+              <dt>Sigla</dt>
+              <dd>{{ user.instituicao.sigla }}</dd>
+            </div>
+
+            <div>
+              <dt>Categoria</dt>
+              <dd>
+                {{
+                  user.instituicao.categoria === 'PUBLICA'
+                    ? 'Pública'
+                    : 'Privada'
+                }}
+              </dd>
+            </div>
+
+            <div>
+              <dt>Estado</dt>
+              <dd>{{ user.instituicao.uf }}</dd>
+            </div>
+          </dl>
+
+          <a routerLink="/simulador" class="primary-button">
+            Iniciar treinamento
+          </a>
+
+          <a routerLink="/dashboard" class="secondary-button">
+            Acessar dashboard
+          </a>
+
+          <button
+            type="button"
+            class="logout-button"
+            [disabled]="pending()"
+            (click)="logout()"
+          >
+            {{ pending() ? 'Saindo...' : 'Sair da conta' }}
+          </button>
+        </div>
+      } @else {
+        <h2>Entrar na plataforma</h2>
+
+        <p class="description">
+          Informe suas credenciais para continuar.
+        </p>
+
+        <form
+          [formGroup]="form"
+          (ngSubmit)="submit()"
+          [attr.aria-busy]="pending()"
+          novalidate
+        >
+          <div class="field">
+            <label for="login-email">E-mail</label>
+
+            <input
+              id="login-email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="seuemail@exemplo.com"
+              [attr.aria-invalid]="
+                form.controls.email.touched &&
+                form.controls.email.invalid
+              "
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Senha</label>
+
+            <input
+              id="login-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              maxlength="72"
+              placeholder="Digite sua senha"
+              [attr.aria-invalid]="
+                form.controls.password.touched &&
+                form.controls.password.invalid
+              "
+            />
+
+            <button
+              type="button"
+              class="show-password"
+              [attr.aria-pressed]="showPassword()"
+              (click)="togglePassword()"
+            >
+              {{ showPassword() ? 'Ocultar senha' : 'Mostrar senha' }}
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="pending()"
+          >
+            {{ pending() ? 'Entrando...' : 'Entrar' }}
+          </button>
+        </form>
+
+        <div class="register-link">
+          <span>Ainda não possui uma conta?</span>
+
+          <a routerLink="/cadastro">
+            Criar conta
+          </a>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="error-message" role="alert">
+          {{ error() }}
+        </div>
+      }
+
+      @if (notice()) {
+        <div class="success-message" role="status">
+          {{ notice() }}
+        </div>
+      }
+
+      <a routerLink="/" class="back-link">
+        Voltar à página inicial
+      </a>
+    </div>
+
+    <aside class="information-card">
+      <span class="page-eyebrow">
+        SEGURANÇA DIGITAL
+      </span>
+
+      <h2>Continue sua jornada de aprendizado.</h2>
+
+      <p>
+        Reconheça tentativas de phishing, desenvolva
+        boas práticas e aprenda a proteger seus dados
+        no ambiente acadêmico.
+      </p>
+
+      <div class="security-notice">
+        <h3>Sua segurança importa</h3>
+
+        <p>
+          Utilize uma senha exclusiva para o CyberUF.
+          Nunca compartilhe suas credenciais
+          institucionais com outras plataformas.
+        </p>
+      </div>
+
+      <small>
+        Protótipo acadêmico de conscientização
+        em segurança da informação.
+      </small>
+    </aside>
+  </div>
+</section>

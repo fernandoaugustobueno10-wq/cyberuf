@@ -25,8 +25,8 @@
             Seu cadastro foi realizado na plataforma CyberUF.
           </p>
 
-          <a routerLink="/" class="primary-button">
-            Voltar ao início
+          <a routerLink="/login" class="primary-button">
+            Entrar na minha conta
           </a>
         </div>
       } @else {
@@ -192,6 +192,10 @@
           >
             {{ pending() ? 'Criando conta...' : 'Criar conta' }}
           </button>
+
+          <a routerLink="/login" class="back-link login-link">
+            Já possui uma conta? Entrar
+          </a>
 
           <a routerLink="/" class="back-link">
             Voltar à página inicial
