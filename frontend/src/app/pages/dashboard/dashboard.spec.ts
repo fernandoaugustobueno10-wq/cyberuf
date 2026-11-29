@@ -1,3 +1,6 @@
+import { AuthSession } from '../../services/auth-session';
+import { DashboardApi } from '../../services/dashboard-api';
+
 import {
   ComponentFixture,
   TestBed,
@@ -21,7 +24,24 @@ describe('Dashboard', () => {
   let session: SimulationSession;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.overrideProvider(AuthSession, {
+      useValue: {
+        profile: () => null,
+        authenticated: () => false,
+        loading: () => false,
+        status: () => 'guest'
+      }
+    });
+
+    TestBed.overrideProvider(DashboardApi, {
+      useValue: {
+        consultar: () => {
+          throw new Error('Visitante nao deve consultar indicadores.');
+        }
+      }
+    });
+
+TestBed.configureTestingModule({
       imports: [Dashboard],
       providers: [provideRouter([])],
     }).compileComponents();

@@ -1,3 +1,4 @@
+import { InstitutionalDashboard } from '../../shared/institutional-dashboard/institutional-dashboard';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -12,7 +13,7 @@ interface ResearchIndicator {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [InstitutionalDashboard, RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

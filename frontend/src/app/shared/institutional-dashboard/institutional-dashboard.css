@@ -1,0 +1,194 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.institutional-dashboard {
+  display: grid;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+h2, h3 {
+  color: var(--text);
+  margin: 8px 0;
+}
+
+p, small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card,
+.comparison-panel,
+.state-panel,
+.methodology {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.metric-card {
+  display: grid;
+  gap: 12px;
+}
+
+.metric-card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.metric-card strong {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.metric-card small {
+  font-size: 0.75rem;
+}
+
+.comparison-item {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.bar-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--text);
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-raised);
+  accent-color: var(--accent);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--surface-raised);
+}
+
+.public-progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.private-progress::-webkit-progress-value {
+  background: #60a5fa;
+}
+
+.public-progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.private-progress::-moz-progress-bar {
+  background: #60a5fa;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 10px 0;
+  font-size: 0.8rem;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+td {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.institution-name {
+  display: block;
+  margin-top: 4px;
+}
+
+.refresh-button,
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.methodology {
+  font-size: 0.85rem;
+}
+
+.state-panel a {
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-card,
+  .comparison-panel,
+  .state-panel,
+  .methodology {
+    padding: 16px;
+  }
+}

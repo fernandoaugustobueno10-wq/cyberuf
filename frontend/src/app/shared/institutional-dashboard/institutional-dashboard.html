@@ -1,0 +1,292 @@
+<section
+  class="institutional-dashboard"
+  aria-labelledby="institutional-title"
+>
+  <header class="section-header">
+    <div>
+      <span class="page-eyebrow">
+        INDICADORES INSTITUCIONAIS
+      </span>
+
+      <h2 id="institutional-title">
+        Desempenho nos treinamentos
+      </h2>
+
+      <p>
+        Resultados agregados dos participantes do CyberUF.
+      </p>
+    </div>
+
+    @if (auth.authenticated()) {
+      <button
+        type="button"
+        class="refresh-button"
+        [disabled]="loading()"
+        (click)="atualizar()"
+      >
+        {{ loading() ? 'Atualizando...' : 'Atualizar dados' }}
+      </button>
+    }
+  </header>
+
+  @if (auth.loading()) {
+    <div class="state-panel" role="status">
+      Verificando sua sessão...
+    </div>
+  } @else if (auth.status() === 'unavailable') {
+    <div class="state-panel" role="status">
+      Não foi possível verificar sua sessão.
+      <a href="#/login">Acessar minha conta</a>
+    </div>
+  } @else if (!auth.authenticated()) {
+    <div class="state-panel">
+      <h3>Indicadores disponíveis para participantes</h3>
+
+      <p>
+        Entre na sua conta para consultar os resultados
+        agregados dos treinamentos.
+      </p>
+
+      <a href="#/login" class="primary-link">
+        Entrar na plataforma
+      </a>
+    </div>
+  } @else if (loading()) {
+    <div class="state-panel" role="status">
+      Carregando indicadores...
+    </div>
+  } @else if (error()) {
+    <div class="state-panel" role="alert">
+      <p>{{ error() }}</p>
+
+      <button
+        type="button"
+        class="refresh-button"
+        (click)="atualizar()"
+      >
+        Tentar novamente
+      </button>
+    </div>
+  } @else if (data(); as dashboard) {
+    <div class="metrics-grid">
+      <article class="metric-card">
+        <span>Participantes</span>
+
+        <strong>
+          {{ quantidade(dashboard.geral?.participantes) }}
+        </strong>
+
+        <small>Participantes únicos</small>
+      </article>
+
+      <article class="metric-card">
+        <span>Média geral</span>
+
+        <strong>
+          {{ percentual(dashboard.geral?.mediaPercentual) }}
+        </strong>
+
+        <small>Aproveitamento inicial</small>
+      </article>
+
+      <article class="metric-card">
+        <span>Instituições públicas</span>
+
+        <strong>
+          {{ percentual(dashboard.publicas?.mediaPercentual) }}
+        </strong>
+
+        <small>
+          {{
+            dashboard.publicas
+              ? quantidade(dashboard.publicas.participantes) +
+                ' participantes'
+              : 'Dados insuficientes'
+          }}
+        </small>
+      </article>
+
+      <article class="metric-card">
+        <span>Instituições privadas</span>
+
+        <strong>
+          {{ percentual(dashboard.privadas?.mediaPercentual) }}
+        </strong>
+
+        <small>
+          {{
+            dashboard.privadas
+              ? quantidade(dashboard.privadas.participantes) +
+                ' participantes'
+              : 'Dados insuficientes'
+          }}
+        </small>
+      </article>
+    </div>
+
+    @if (!dashboard.geral) {
+      <div class="state-panel">
+        <h3>Coleta de dados em andamento</h3>
+
+        <p>
+          Os indicadores serão exibidos quando houver
+          pelo menos {{ dashboard.minimoParticipantes }}
+          participantes elegíveis.
+        </p>
+      </div>
+    }
+
+    <article class="comparison-panel">
+      <h3>Comparação por categoria</h3>
+
+      @if (dashboard.publicas && dashboard.privadas) {
+        <div class="comparison-item">
+          <div class="bar-heading">
+            <span>Instituições públicas</span>
+
+            <strong>
+              {{
+                percentual(
+                  dashboard.publicas.mediaPercentual
+                )
+              }}
+            </strong>
+          </div>
+
+          <progress
+            class="public-progress"
+            max="100"
+            [value]="dashboard.publicas.mediaPercentual"
+            aria-label="Média das instituições públicas"
+          ></progress>
+
+          <small>
+            {{ dashboard.publicas.participantes }}
+            participantes
+          </small>
+        </div>
+
+        <div class="comparison-item">
+          <div class="bar-heading">
+            <span>Instituições privadas</span>
+
+            <strong>
+              {{
+                percentual(
+                  dashboard.privadas.mediaPercentual
+                )
+              }}
+            </strong>
+          </div>
+
+          <progress
+            class="private-progress"
+            max="100"
+            [value]="dashboard.privadas.mediaPercentual"
+            aria-label="Média das instituições privadas"
+          ></progress>
+
+          <small>
+            {{ dashboard.privadas.participantes }}
+            participantes
+          </small>
+        </div>
+      } @else {
+        <p>
+          Comparação indisponível devido aos critérios
+          mínimos de amostragem e privacidade.
+        </p>
+      }
+    </article>
+
+    <article class="comparison-panel">
+      <h3>Desempenho por instituição</h3>
+
+      @if (dashboard.instituicoes.length > 0) {
+        <div class="table-wrapper">
+          <table>
+            <caption>
+              Indicadores institucionais disponíveis
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Instituição</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Participantes</th>
+                <th scope="col">Média</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (
+                institution of dashboard.instituicoes;
+                track institution.id
+              ) {
+                <tr>
+                  <td>
+                    <strong>
+                      {{ institution.sigla }}
+                      ({{ institution.uf }})
+                    </strong>
+
+                    <small class="institution-name">
+                      {{ institution.nome }}
+                    </small>
+                  </td>
+
+                  <td>
+                    {{
+                      institution.categoria === 'PUBLICA'
+                        ? 'Pública'
+                        : 'Privada'
+                    }}
+                  </td>
+
+                  <td>
+                    {{ quantidade(institution.participantes) }}
+                  </td>
+
+                  <td>
+                    {{
+                      percentual(
+                        institution.mediaPercentual
+                      )
+                    }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p>
+          Nenhuma comparação institucional disponível
+          segundo os critérios atuais de divulgação.
+        </p>
+      }
+    </article>
+
+    <div class="methodology">
+      <h3>Sobre estes indicadores</h3>
+
+      <p>
+        É considerada a primeira tentativa concluída
+        de cada participante na versão
+        {{ dashboard.versao }}.
+      </p>
+
+      <p>
+        A instituição é autodeclarada. Os resultados são
+        agregados e grupos pequenos podem ser ocultados
+        para reduzir riscos de exposição.
+      </p>
+
+      <p>
+        Indicadores do protótipo acadêmico. Não representam
+        resultados científicos validados nem certificação
+        de conhecimentos em segurança digital.
+      </p>
+    </div>
+  }
+</section>
