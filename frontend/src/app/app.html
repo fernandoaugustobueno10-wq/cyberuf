@@ -1,6 +1,10 @@
-<a class="skip-link" href="#main-content">
+<button
+  type="button"
+  class="skip-link"
+  (click)="focusMainContent(mainContent)"
+>
   Pular para o conteúdo
-</a>
+</button>
 
 <div class="app-shell">
   <app-sidebar></app-sidebar>
@@ -18,12 +22,21 @@
       </div>
 
       <div class="project-status">
-        <span class="status-dot"></span>
+        <span
+          class="status-dot"
+          aria-hidden="true"
+        ></span>
+
         Protótipo educativo
       </div>
     </header>
 
-    <main class="page-content" id="main-content" tabindex="-1">
+    <main
+      #mainContent
+      class="page-content"
+      id="main-content"
+      tabindex="-1"
+    >
       <router-outlet></router-outlet>
     </main>
 

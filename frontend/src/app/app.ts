@@ -8,4 +8,14 @@ import { Sidebar } from './layout/sidebar/sidebar';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  protected focusMainContent(
+    element: HTMLElement,
+  ): void {
+    element.focus();
+    element.scrollIntoView({
+      behavior: 'instant',
+      block: 'start',
+    });
+  }
+}
