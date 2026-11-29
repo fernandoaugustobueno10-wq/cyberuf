@@ -316,6 +316,290 @@ class TreinamentoTests {
         );
     }
 
+    @Test
+    void deveConsultarHistoricoProprio()
+            throws Exception {
+
+        autenticar();
+
+        assertEquals(
+            200,
+            enviar(
+                criarJson(10, false),
+                true
+            ).statusCode()
+        );
+
+        var response = consultarHistorico(
+            usuarioId,
+            0
+        );
+
+        assertEquals(200, response.statusCode());
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            response.body().contains(
+                tentativaId.toString()
+            )
+        );
+
+        org.junit.jupiter.api.Assertions.assertFalse(
+            response.body().contains(email)
+        );
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            response.headers()
+                .firstValue("Cache-Control")
+                .orElse("")
+                .contains("no-store")
+        );
+    }
+
+    @Test
+    void deveBloquearHistoricoDeVisitante()
+            throws Exception {
+
+        assertEquals(
+            401,
+            consultarHistorico(
+                usuarioId,
+                0
+            ).statusCode()
+        );
+    }
+
+    @Test
+    void deveBloquearHistoricoDeOutraConta()
+            throws Exception {
+
+        autenticar();
+
+        assertEquals(
+            409,
+            consultarHistorico(
+                UUID.randomUUID(),
+                0
+            ).statusCode()
+        );
+    }
+
+    @Test
+    void deveRejeitarPaginaInvalida()
+            throws Exception {
+
+        autenticar();
+
+        assertEquals(
+            400,
+            consultarHistorico(
+                usuarioId,
+                -1
+            ).statusCode()
+        );
+
+        assertEquals(
+            400,
+            consultarHistorico(
+                usuarioId,
+                1001
+            ).statusCode()
+        );
+    }
+
+    @Test
+    void deveIsolarResultadosEntreUsuarios()
+            throws Exception {
+
+        UUID outroUsuario = UUID.randomUUID();
+        UUID outraTentativa = UUID.randomUUID();
+
+        try {
+
+            jdbc.update(
+                """
+                INSERT INTO usuarios (
+                    id,
+                    email,
+                    senha_hash,
+                    id_instituicao
+                )
+                VALUES (?, ?, ?, ?)
+                """,
+                outroUsuario,
+                "historico-" + outroUsuario +
+                    "@cyberuf.example",
+                encoder.encode(
+                    UUID.randomUUID().toString()
+                ),
+                instituicaoId
+            );
+
+            jdbc.update(
+                """
+                INSERT INTO resultados_treinamento (
+                    id,
+                    tentativa_id,
+                    usuario_id,
+                    instituicao_id,
+                    versao,
+                    total_questoes,
+                    acertos
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                UUID.randomUUID(),
+                outraTentativa,
+                outroUsuario,
+                instituicaoId,
+                "phishing-v1",
+                10,
+                9
+            );
+
+            autenticar();
+
+            assertEquals(
+                200,
+                enviar(
+                    criarJson(10, false),
+                    true
+                ).statusCode()
+            );
+
+            var response = consultarHistorico(
+                usuarioId,
+                0
+            );
+
+            assertEquals(200, response.statusCode());
+
+            org.junit.jupiter.api.Assertions.assertTrue(
+                response.body().contains(
+                    tentativaId.toString()
+                )
+            );
+
+            org.junit.jupiter.api.Assertions.assertFalse(
+                response.body().contains(
+                    outraTentativa.toString()
+                )
+            );
+
+        } finally {
+
+            jdbc.update(
+                "DELETE FROM usuarios WHERE id = ?",
+                outroUsuario
+            );
+        }
+    }
+
+    @Test
+    void devePaginarHistorico()
+            throws Exception {
+
+        UUID primeira = null;
+        UUID ultima = null;
+
+        for (int index = 0; index < 21; index++) {
+
+            UUID tentativa = UUID.randomUUID();
+
+            if (index == 0) {
+                primeira = tentativa;
+            }
+
+            if (index == 20) {
+                ultima = tentativa;
+            }
+
+            jdbc.update(
+                """
+                INSERT INTO resultados_treinamento (
+                    id,
+                    tentativa_id,
+                    usuario_id,
+                    instituicao_id,
+                    versao,
+                    total_questoes,
+                    acertos,
+                    concluido_em
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                UUID.randomUUID(),
+                tentativa,
+                usuarioId,
+                instituicaoId,
+                "phishing-v1",
+                10,
+                8,
+                java.time.OffsetDateTime
+                    .parse("2026-11-29T10:00:00Z")
+                    .plusMinutes(index)
+            );
+        }
+
+        autenticar();
+
+        var paginaZero = consultarHistorico(
+            usuarioId,
+            0
+        );
+
+        var paginaUm = consultarHistorico(
+            usuarioId,
+            1
+        );
+
+        assertEquals(200, paginaZero.statusCode());
+        assertEquals(200, paginaUm.statusCode());
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            paginaZero.body().contains(
+                ultima.toString()
+            )
+        );
+
+        org.junit.jupiter.api.Assertions.assertFalse(
+            paginaZero.body().contains(
+                primeira.toString()
+            )
+        );
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            paginaUm.body().contains(
+                primeira.toString()
+            )
+        );
+    }
+
+    private HttpResponse<String> consultarHistorico(
+        UUID usuario,
+        int pagina
+    ) throws Exception {
+
+        var request = HttpRequest.newBuilder()
+            .uri(
+                uri(
+                    "/api/treinamentos/historico?pagina="
+                    + pagina
+                )
+            )
+            .timeout(Duration.ofSeconds(10))
+            .header(
+                "X-CyberUF-User",
+                usuario.toString()
+            )
+            .GET()
+            .build();
+
+        return client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
+    }
+
     private long contarResultados() {
 
         return jdbc.queryForObject(
