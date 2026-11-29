@@ -3,21 +3,320 @@
     Conhecimento e prevenção
   </span>
 
-  <h1>Aprendizado</h1>
+  <h1>Central de Aprendizado</h1>
 
   <p>
-    Conheça os principais conceitos de segurança da
-    informação, proteção de dados pessoais e prevenção
-    contra ataques de phishing.
+    Conheça as principais ameaças digitais,
+    compreenda seus direitos e desenvolva
+    hábitos mais seguros no ambiente universitário.
   </p>
 </section>
 
-<section class="panel">
-  <h2>Segurança começa com conhecimento</h2>
+<section class="education-banner">
+  <div class="banner-content">
+    <span class="page-eyebrow">
+      Segurança começa com educação
+    </span>
+
+    <h2>Conhecimento é sua primeira linha de defesa.</h2>
+
+    <p>
+      Aprenda a reconhecer situações de risco,
+      proteger suas informações pessoais e tomar
+      decisões conscientes no ambiente digital.
+    </p>
+  </div>
+
+  <div class="banner-icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2z"/>
+      <path d="M12 6v15"/>
+    </svg>
+  </div>
+</section>
+
+<section class="education-controls">
+  <label for="education-search">
+    Buscar conteúdo educativo
+  </label>
+
+  <div class="search-container">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="6"/>
+      <path d="m15 15 6 6"/>
+    </svg>
+
+    <input
+      #searchInput
+      id="education-search"
+      data-testid="search"
+      type="search"
+      maxlength="120"
+      placeholder="Ex.: phishing, senhas, LGPD..."
+      [value]="searchTerm()"
+      (input)="updateSearch(searchInput.value)"
+    />
+  </div>
+
+  <div
+    class="filter-list"
+    role="group"
+    aria-label="Categorias de aprendizado"
+  >
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="filter-button"
+        [class.active]="selectedCategory() === filter.id"
+        [attr.aria-pressed]="selectedCategory() === filter.id"
+        [attr.data-testid]="'filter-' + filter.id"
+        (click)="selectCategory(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+
+  <p class="result-count" aria-live="polite">
+    {{ filteredContents().length }}
+    de {{ contents.length }} conteúdos disponíveis
+  </p>
+</section>
+
+@if (filteredContents().length > 0) {
+  <section
+    class="education-grid"
+    aria-label="Conteúdos educativos"
+  >
+    @for (
+      content of filteredContents();
+      track content.id
+    ) {
+      <article class="education-card">
+        <div class="content-header">
+          <div class="content-icon">
+            @switch (content.category) {
+              @case ('phishing') {
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m3 7 9 6 9-6"/>
+                </svg>
+              }
+
+              @case ('privacy') {
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="10" width="14" height="11" rx="2"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+              }
+
+              @case ('prevention') {
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              }
+            }
+          </div>
+
+          <span class="category-label">
+            {{ getCategoryLabel(content.category) }}
+          </span>
+        </div>
+
+        <h2>{{ content.title }}</h2>
+
+        <p class="content-description">
+          {{ content.description }}
+        </p>
+
+        <details class="content-details">
+          <summary>
+            <span>Ler conteúdo</span>
+          </summary>
+
+          <div class="expanded-content">
+            @for (
+              section of content.sections;
+              track $index
+            ) {
+              <section class="content-section">
+                <h3>{{ section.title }}</h3>
+
+                <p>{{ section.text }}</p>
+              </section>
+            }
+
+            <section class="recommendations">
+              <h3>Boas práticas</h3>
+
+              <ul>
+                @for (
+                  recommendation of content.recommendations;
+                  track $index
+                ) {
+                  <li>{{ recommendation }}</li>
+                }
+              </ul>
+            </section>
+          </div>
+        </details>
+      </article>
+    }
+  </section>
+} @else {
+  <section
+    class="empty-content"
+    data-testid="empty-content"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="6"/>
+      <path d="m15 15 6 6"/>
+    </svg>
+
+    <h2>Nenhum conteúdo encontrado</h2>
+
+    <p>
+      Experimente outros termos ou selecione
+      uma categoria diferente.
+    </p>
+
+    <button
+      type="button"
+      class="primary-button"
+      data-testid="clear-filters"
+      (click)="clearFilters()"
+    >
+      Limpar filtros
+    </button>
+  </section>
+}
+
+<section class="practice-panel">
+  <div>
+    <span class="page-eyebrow">
+      Aprendizado na prática
+    </span>
+
+    <h2>Coloque seus conhecimentos em prática</h2>
+
+    <p>
+      Analise situações fictícias e descubra como
+      você se sai na identificação de possíveis
+      tentativas de phishing.
+    </p>
+  </div>
+
+  <a
+    routerLink="/simulador"
+    class="primary-button"
+    data-testid="start-training"
+  >
+    Iniciar simulação
+    <span aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="references-panel">
+  <span class="page-eyebrow">
+    Fontes de conhecimento
+  </span>
+
+  <h2>Referências educativas</h2>
 
   <p>
-    Este espaço será destinado a orientações educativas
-    e boas práticas de segurança digital no ambiente
-    universitário.
+    Os conteúdos foram elaborados com base em
+    materiais de conscientização e proteção de
+    dados disponibilizados pelas seguintes fontes.
   </p>
+
+  <div class="references-list">
+    <a
+      href="https://cartilha.cert.br/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <strong>CERT.br / NIC.br</strong>
+
+      <span>
+        Cartilha de Segurança para Internet
+      </span>
+
+      <span class="external-label">
+        Acessar fonte ↗
+      </span>
+    </a>
+
+    <a
+      href="https://cartilha.cert.br/fasciculos/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <strong>CERT.br</strong>
+
+      <span>
+        Fascículos educativos de segurança digital
+      </span>
+
+      <span class="external-label">
+        Acessar fonte ↗
+      </span>
+    </a>
+
+    <a
+      href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <strong>ANPD</strong>
+
+      <span>
+        Direitos dos titulares e proteção de dados
+      </span>
+
+      <span class="external-label">
+        Acessar fonte ↗
+      </span>
+    </a>
+  </div>
 </section>
