@@ -1,6 +1,14 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+
+  {
+    path: 'cadastro',
+    loadComponent: () =>
+      import('./pages/cadastro/cadastro')
+        .then(m => m.CadastroPage)
+  },
+
   {
     path: '',
     loadComponent: () =>

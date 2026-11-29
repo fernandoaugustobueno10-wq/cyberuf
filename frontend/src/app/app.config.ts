@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -11,7 +12,7 @@ import {
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
+  providers: [provideHttpClient(),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withHashLocation()),
   ],
