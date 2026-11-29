@@ -52,6 +52,21 @@ public class SecurityConfig {
                     "/api/auth/login"
                 ).permitAll()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/",
+                    "/index.html",
+                    "/favicon.ico",
+                    "/*.js",
+                    "/*.css",
+                    "/*.svg",
+                    "/*.png",
+                    "/*.webp",
+                    "/*.woff",
+                    "/*.woff2",
+                    "/assets/**",
+                    "/media/**"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
 

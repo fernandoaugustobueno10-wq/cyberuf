@@ -80,4 +80,29 @@
         </plugins>
     </build>
 
+    <profiles>
+        <profile>
+            <id>release</id>
+
+            <build>
+                <resources>
+                    <resource>
+                        <directory>
+                            ${project.basedir}/src/main/resources
+                        </directory>
+                        <filtering>false</filtering>
+                    </resource>
+
+                    <resource>
+                        <directory>
+                            ${project.basedir}/../frontend/dist/cyberuf-release/browser
+                        </directory>
+                        <targetPath>static</targetPath>
+                        <filtering>false</filtering>
+                    </resource>
+                </resources>
+            </build>
+        </profile>
+    </profiles>
+
 </project>
