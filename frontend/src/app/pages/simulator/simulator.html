@@ -6,17 +6,377 @@
   <h1>Simulador de Phishing</h1>
 
   <p>
-    Analise situações fictícias e desenvolva sua
-    capacidade de reconhecer tentativas de fraude digital.
+    Desenvolva sua capacidade de reconhecer ameaças
+    digitais por meio de situações fictícias do
+    cotidiano universitário.
   </p>
 </section>
 
-<section class="panel">
-  <h2>Ambiente educativo</h2>
+@if (status() === 'idle') {
+  <section class="intro-panel">
+    <div class="intro-icon">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
 
-  <p>
-    Os cenários apresentados serão exclusivamente
-    fictícios, sem coleta de credenciais ou utilização
-    de links maliciosos.
-  </p>
+    <h2>Você consegue identificar uma fraude?</h2>
+
+    <p class="intro-description">
+      Analise e-mails, mensagens e páginas web.
+      Observe o remetente, o endereço eletrônico,
+      o contexto e as solicitações apresentadas antes
+      de classificar cada situação.
+    </p>
+
+    <div class="simulation-info">
+      <div class="info-item">
+        <strong>{{ totalScenarios() }}</strong>
+        <span>Cenários</span>
+      </div>
+
+      <div class="info-item">
+        <strong>3</strong>
+        <span>Formatos</span>
+      </div>
+
+      <div class="info-item">
+        <strong>100%</strong>
+        <span>Fictício</span>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <h3>Como funciona?</h3>
+
+      <ol>
+        <li>
+          Leia atentamente cada situação apresentada.
+        </li>
+
+        <li>
+          Classifique a situação como legítima ou suspeita.
+        </li>
+
+        <li>
+          Confirme sua resposta e avance para o próximo cenário.
+        </li>
+
+        <li>
+          Conclua todos os cenários do treinamento.
+        </li>
+      </ol>
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      data-testid="start"
+      (click)="startSimulation()"
+    >
+      Iniciar treinamento
+      <span aria-hidden="true">→</span>
+    </button>
+  </section>
+}
+
+@if (status() === 'running') {
+  @if (currentScenario(); as scenario) {
+    <section class="simulation-progress">
+      <div class="progress-header">
+        <strong>
+          Cenário {{ currentIndex() + 1 }}
+          de {{ totalScenarios() }}
+        </strong>
+
+        <span>
+          {{ answers().length }} respondidos
+        </span>
+      </div>
+
+      <progress
+        [value]="answers().length"
+        [max]="totalScenarios()"
+        aria-label="Progresso do treinamento"
+      ></progress>
+
+      <div class="progress-description">
+        <span>Progresso do treinamento</span>
+        <span>{{ progress() }}%</span>
+      </div>
+    </section>
+
+    <article class="scenario-card">
+      <header class="scenario-header">
+        <div class="scenario-type-icon">
+          @switch (scenario.type) {
+            @case ('email') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+            }
+
+            @case ('message') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-5A8.5 8.5 0 1 1 21 11.5Z"/>
+              </svg>
+            }
+
+            @case ('website') {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M6 6.5h1M9 6.5h1"/>
+              </svg>
+            }
+          }
+        </div>
+
+        <div>
+          <h2>{{ getTypeLabel(scenario.type) }}</h2>
+          <p>Situação simulada</p>
+        </div>
+
+        <span class="fictional-label">
+          Fictício
+        </span>
+      </header>
+
+      <div class="scenario-body">
+        <div class="scenario-field">
+          <span class="field-label">
+            Origem / Remetente
+          </span>
+
+          <span class="field-value">
+            {{ scenario.sender }}
+          </span>
+        </div>
+
+        @if (scenario.displayedUrl; as displayedUrl) {
+          <div class="scenario-field">
+            <span class="field-label">
+              Endereço apresentado
+            </span>
+
+            <code class="displayed-url">
+              {{ displayedUrl }}
+            </code>
+          </div>
+        }
+
+        <div class="scenario-field">
+          <span class="field-label">
+            Assunto
+          </span>
+
+          <strong class="field-value">
+            {{ scenario.subject }}
+          </strong>
+        </div>
+
+        <div class="message-content">
+          {{ scenario.content }}
+        </div>
+      </div>
+    </article>
+
+    <section class="classification-section">
+      <h2>Como você classificaria essa situação?</h2>
+
+      <p>
+        Analise os elementos apresentados antes
+        de selecionar sua resposta.
+      </p>
+
+      <div class="classification-grid">
+        <button
+          type="button"
+          class="classification-button legitimate"
+          data-testid="legitimate"
+          [disabled]="!!currentAnswer()"
+          [class.selected]="
+            currentAnswer()?.classification === 'legitimate'
+          "
+          (click)="classify('legitimate')"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+
+          <strong>Legítimo</strong>
+
+          <span>
+            A situação parece confiável
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="classification-button suspicious"
+          data-testid="suspicious"
+          [disabled]="!!currentAnswer()"
+          [class.selected]="
+            currentAnswer()?.classification === 'suspicious'
+          "
+          (click)="classify('suspicious')"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="M12 8v5M12 16h.01"/>
+          </svg>
+
+          <strong>Suspeito</strong>
+
+          <span>
+            Existem sinais de possível fraude
+          </span>
+        </button>
+      </div>
+    </section>
+
+    @if (currentAnswer(); as answer) {
+      <section
+        class="answer-panel"
+        aria-live="polite"
+      >
+        <div>
+          <h3>Resposta registrada</h3>
+
+          <p>
+            Sua classificação:
+            <strong>
+              {{ getClassificationLabel(answer.classification) }}
+            </strong>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="primary-button"
+          data-testid="next"
+          (click)="nextScenario()"
+        >
+          @if (currentIndex() + 1 === totalScenarios()) {
+            Finalizar treinamento
+          } @else {
+            Próximo cenário
+          }
+
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+    }
+  }
+}
+
+@if (status() === 'completed') {
+  <section class="intro-panel completed-panel">
+    <div class="intro-icon">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+      </svg>
+    </div>
+
+    <h2>Treinamento concluído!</h2>
+
+    <p class="intro-description">
+      Você analisou todos os cenários do treinamento
+      de conscientização em segurança digital.
+    </p>
+
+    <div class="completion-count">
+      {{ answers().length }} / {{ totalScenarios() }}
+    </div>
+
+    <p>Cenários respondidos</p>
+
+    <button
+      type="button"
+      class="primary-button"
+      data-testid="reset"
+      (click)="resetSimulation()"
+    >
+      Realizar novo treinamento
+    </button>
+  </section>
+}
+
+<section class="security-notice">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </svg>
+
+  <div>
+    <strong>Ambiente seguro e educativo</strong>
+
+    <p>
+      Todas as situações são fictícias. Nenhuma
+      credencial ou informação pessoal é solicitada.
+      Os endereços exibidos não são links clicáveis.
+    </p>
+  </div>
 </section>
