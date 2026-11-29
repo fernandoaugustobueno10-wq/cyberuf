@@ -1,0 +1,118 @@
+INSERT INTO instituicoes (
+    nome,
+    sigla,
+    categoria,
+    uf
+)
+VALUES
+('Universidade Federal do Paraná', 'UFPR', 'PUBLICA', 'PR'),
+('Universidade Tecnológica Federal do Paraná', 'UTFPR', 'PUBLICA', 'PR'),
+('Universidade Estadual de Londrina', 'UEL', 'PUBLICA', 'PR'),
+('Universidade Estadual de Maringá', 'UEM', 'PUBLICA', 'PR'),
+('Universidade Estadual de Ponta Grossa', 'UEPG', 'PUBLICA', 'PR'),
+('Universidade Estadual do Oeste do Paraná', 'UNIOESTE', 'PUBLICA', 'PR'),
+('Universidade Estadual do Centro-Oeste', 'UNICENTRO', 'PUBLICA', 'PR'),
+('Universidade Estadual do Paraná', 'UNESPAR', 'PUBLICA', 'PR'),
+('Universidade Federal da Integração Latino-Americana', 'UNILA', 'PUBLICA', 'PR'),
+('Instituto Federal do Paraná', 'IFPR', 'PUBLICA', 'PR'),
+
+('Universidade de São Paulo', 'USP', 'PUBLICA', 'SP'),
+('Universidade Estadual de Campinas', 'UNICAMP', 'PUBLICA', 'SP'),
+('Universidade Estadual Paulista', 'UNESP', 'PUBLICA', 'SP'),
+('Universidade Federal de São Paulo', 'UNIFESP', 'PUBLICA', 'SP'),
+('Universidade Federal de São Carlos', 'UFSCAR', 'PUBLICA', 'SP'),
+('Universidade Federal do ABC', 'UFABC', 'PUBLICA', 'SP'),
+
+('Universidade Federal de Santa Catarina', 'UFSC', 'PUBLICA', 'SC'),
+('Universidade do Estado de Santa Catarina', 'UDESC', 'PUBLICA', 'SC'),
+('Universidade Regional de Blumenau', 'FURB', 'PUBLICA', 'SC'),
+('Instituto Federal de Santa Catarina', 'IFSC', 'PUBLICA', 'SC'),
+
+('Universidade Federal do Rio Grande do Sul', 'UFRGS', 'PUBLICA', 'RS'),
+('Universidade Federal de Santa Maria', 'UFSM', 'PUBLICA', 'RS'),
+('Universidade Federal de Pelotas', 'UFPEL', 'PUBLICA', 'RS'),
+('Universidade Federal do Rio Grande', 'FURG', 'PUBLICA', 'RS'),
+('Universidade Federal do Pampa', 'UNIPAMPA', 'PUBLICA', 'RS'),
+
+('Universidade Federal do Rio de Janeiro', 'UFRJ', 'PUBLICA', 'RJ'),
+('Universidade Federal Fluminense', 'UFF', 'PUBLICA', 'RJ'),
+('Universidade do Estado do Rio de Janeiro', 'UERJ', 'PUBLICA', 'RJ'),
+('Universidade Federal Rural do Rio de Janeiro', 'UFRRJ', 'PUBLICA', 'RJ'),
+('Universidade Federal do Estado do Rio de Janeiro', 'UNIRIO', 'PUBLICA', 'RJ'),
+
+('Universidade Federal de Minas Gerais', 'UFMG', 'PUBLICA', 'MG'),
+('Universidade Federal de Uberlândia', 'UFU', 'PUBLICA', 'MG'),
+('Universidade Federal de Viçosa', 'UFV', 'PUBLICA', 'MG'),
+('Universidade Federal de Ouro Preto', 'UFOP', 'PUBLICA', 'MG'),
+('Universidade Federal de Juiz de Fora', 'UFJF', 'PUBLICA', 'MG'),
+('Universidade Federal de Lavras', 'UFLA', 'PUBLICA', 'MG'),
+('Universidade Federal de Itajubá', 'UNIFEI', 'PUBLICA', 'MG'),
+
+('Universidade de Brasília', 'UNB', 'PUBLICA', 'DF'),
+('Universidade Federal de Goiás', 'UFG', 'PUBLICA', 'GO'),
+('Universidade Federal da Bahia', 'UFBA', 'PUBLICA', 'BA'),
+('Universidade Federal de Pernambuco', 'UFPE', 'PUBLICA', 'PE'),
+('Universidade Federal do Ceará', 'UFC', 'PUBLICA', 'CE'),
+('Universidade Federal do Rio Grande do Norte', 'UFRN', 'PUBLICA', 'RN'),
+('Universidade Federal da Paraíba', 'UFPB', 'PUBLICA', 'PB'),
+('Universidade Federal de Alagoas', 'UFAL', 'PUBLICA', 'AL'),
+('Universidade Federal de Sergipe', 'UFS', 'PUBLICA', 'SE'),
+('Universidade Federal do Maranhão', 'UFMA', 'PUBLICA', 'MA'),
+('Universidade Federal do Piauí', 'UFPI', 'PUBLICA', 'PI'),
+('Universidade Federal do Pará', 'UFPA', 'PUBLICA', 'PA'),
+('Universidade Federal do Amazonas', 'UFAM', 'PUBLICA', 'AM'),
+('Universidade Federal do Espírito Santo', 'UFES', 'PUBLICA', 'ES'),
+('Universidade Federal de Mato Grosso', 'UFMT', 'PUBLICA', 'MT'),
+('Universidade Federal de Mato Grosso do Sul', 'UFMS', 'PUBLICA', 'MS'),
+('Universidade Federal do Tocantins', 'UFT', 'PUBLICA', 'TO'),
+('Universidade Federal do Acre', 'UFAC', 'PUBLICA', 'AC'),
+('Universidade Federal de Roraima', 'UFRR', 'PUBLICA', 'RR'),
+('Universidade Federal de Rondônia', 'UNIR', 'PUBLICA', 'RO'),
+('Universidade Federal do Amapá', 'UNIFAP', 'PUBLICA', 'AP'),
+
+('Pontifícia Universidade Católica do Paraná', 'PUCPR', 'PRIVADA', 'PR'),
+('Universidade Positivo', 'UP', 'PRIVADA', 'PR'),
+('Centro Universitário Internacional', 'UNINTER', 'PRIVADA', 'PR'),
+('Centro Universitário Curitiba', 'UNICURITIBA', 'PRIVADA', 'PR'),
+('Centro Universitário Autônomo do Brasil', 'UNIBRASIL', 'PRIVADA', 'PR'),
+('Universidade Cesumar', 'UNICESUMAR', 'PRIVADA', 'PR'),
+('Universidade Paranaense', 'UNIPAR', 'PRIVADA', 'PR'),
+('FAE Centro Universitário', 'FAE', 'PRIVADA', 'PR'),
+('Universidade Tuiuti do Paraná', 'UTP', 'PRIVADA', 'PR'),
+
+('Universidade Paulista', 'UNIP', 'PRIVADA', 'SP'),
+('Universidade Presbiteriana Mackenzie', 'MACKENZIE', 'PRIVADA', 'SP'),
+('Pontifícia Universidade Católica de São Paulo', 'PUC-SP', 'PRIVADA', 'SP'),
+('Universidade São Judas Tadeu', 'USJT', 'PRIVADA', 'SP'),
+('Universidade Anhembi Morumbi', 'UAM', 'PRIVADA', 'SP'),
+('Universidade Cruzeiro do Sul', 'UNICSUL', 'PRIVADA', 'SP'),
+('Centro Universitário FEI', 'FEI', 'PRIVADA', 'SP'),
+('Insper Instituto de Ensino e Pesquisa', 'INSPER', 'PRIVADA', 'SP'),
+
+('Universidade Estácio de Sá', 'UNESA', 'PRIVADA', 'RJ'),
+('Pontifícia Universidade Católica do Rio de Janeiro', 'PUC-RIO', 'PRIVADA', 'RJ'),
+('Universidade Veiga de Almeida', 'UVA', 'PRIVADA', 'RJ'),
+
+('Pontifícia Universidade Católica de Minas Gerais', 'PUC MINAS', 'PRIVADA', 'MG'),
+('Universidade FUMEC', 'FUMEC', 'PRIVADA', 'MG'),
+
+('Pontifícia Universidade Católica do Rio Grande do Sul', 'PUCRS', 'PRIVADA', 'RS'),
+('Universidade do Vale do Rio dos Sinos', 'UNISINOS', 'PRIVADA', 'RS'),
+('Universidade Feevale', 'FEEVALE', 'PRIVADA', 'RS'),
+('Universidade de Caxias do Sul', 'UCS', 'PRIVADA', 'RS'),
+
+('Universidade do Vale do Itajaí', 'UNIVALI', 'PRIVADA', 'SC'),
+
+('Universidade Católica de Brasília', 'UCB', 'PRIVADA', 'DF'),
+('Centro Universitário de Brasília', 'CEUB', 'PRIVADA', 'DF'),
+
+('Pontifícia Universidade Católica de Goiás', 'PUC GOIÁS', 'PRIVADA', 'GO'),
+('Universidade de Fortaleza', 'UNIFOR', 'PRIVADA', 'CE'),
+('Universidade Católica de Pernambuco', 'UNICAP', 'PRIVADA', 'PE'),
+('Universidade Salvador', 'UNIFACS', 'PRIVADA', 'BA'),
+('Universidade Tiradentes', 'UNIT', 'PRIVADA', 'SE'),
+('Universidade Potiguar', 'UNP', 'PRIVADA', 'RN'),
+('Universidade CEUMA', 'CEUMA', 'PRIVADA', 'MA')
+
+ON CONFLICT (nome, uf)
+DO NOTHING;
