@@ -10,6 +10,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
@@ -34,18 +36,21 @@ public class SecurityConfig {
                     HttpMethod.GET,
                     "/api/health",
                     "/api/instituicoes",
-                    "/api/instituicoes/**"
+                    "/api/instituicoes/**",
+                    "/api/auth/csrf"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/register"
                 ).permitAll()
 
                 .anyRequest().authenticated()
             )
 
             .formLogin(AbstractHttpConfigurer::disable)
-
             .httpBasic(AbstractHttpConfigurer::disable)
-
             .logout(AbstractHttpConfigurer::disable)
-
             .requestCache(AbstractHttpConfigurer::disable)
 
             .exceptionHandling(exceptions -> exceptions
@@ -62,5 +67,10 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         return new InMemoryUserDetailsManager();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
     }
 }
