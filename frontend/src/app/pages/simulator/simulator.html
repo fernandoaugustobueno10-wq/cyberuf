@@ -68,11 +68,13 @@
         </li>
 
         <li>
-          Confirme sua resposta e avance para o próximo cenário.
+          Confira o feedback educativo e compreenda
+          os sinais apresentados.
         </li>
 
         <li>
-          Conclua todos os cenários do treinamento.
+          Avance para o próximo cenário até concluir
+          o treinamento.
         </li>
       </ol>
     </div>
@@ -281,6 +283,11 @@
     </section>
 
     @if (currentAnswer(); as answer) {
+      <app-educational-feedback
+        [scenario]="scenario"
+        [answer]="answer.classification"
+      ></app-educational-feedback>
+
       <section
         class="answer-panel"
         aria-live="polite"

@@ -8,6 +8,8 @@ import {
   ScenarioType,
 } from '../../models/phishing-scenario';
 
+import { EducationalFeedback } from '../../shared/educational-feedback/educational-feedback';
+
 type SimulationStatus = 'idle' | 'running' | 'completed';
 
 interface SimulationAnswer {
@@ -17,6 +19,7 @@ interface SimulationAnswer {
 
 @Component({
   selector: 'app-simulator',
+  imports: [EducationalFeedback],
   templateUrl: './simulator.html',
   styleUrl: './simulator.css',
 })

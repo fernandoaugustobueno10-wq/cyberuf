@@ -1,0 +1,170 @@
+<section
+  class="feedback-card"
+  [class.correct]="isCorrect()"
+  [class.incorrect]="!isCorrect()"
+  aria-labelledby="feedback-title"
+>
+  <header class="feedback-header" role="status">
+    <div class="feedback-icon">
+      @if (isCorrect()) {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12 3 3 5-6"/>
+        </svg>
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m9 9 6 6m0-6-6 6"/>
+        </svg>
+      }
+    </div>
+
+    <div>
+      <span class="feedback-eyebrow">
+        Feedback educativo
+      </span>
+
+      <h2 id="feedback-title">
+        @if (isCorrect()) {
+          Resposta correta!
+        } @else {
+          Resposta incorreta
+        }
+      </h2>
+
+      <p>
+        @if (isCorrect()) {
+          Você identificou corretamente a situação apresentada.
+        } @else {
+          Observe os elementos abaixo para compreender a classificação.
+        }
+      </p>
+    </div>
+  </header>
+
+  <div class="classification-summary">
+    <div class="summary-item">
+      <span>Sua resposta</span>
+
+      <strong data-testid="selected-classification">
+        {{ selectedClassification() }}
+      </strong>
+    </div>
+
+    <div class="summary-item">
+      <span>Classificação correta</span>
+
+      <strong
+        class="correct-classification"
+        data-testid="correct-classification"
+      >
+        {{ correctClassification() }}
+      </strong>
+    </div>
+  </div>
+
+  <div class="feedback-body">
+    <section class="feedback-section">
+      <h3>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 11v6M12 7h.01"/>
+        </svg>
+
+        Entenda a situação
+      </h3>
+
+      <p data-testid="explanation">
+        {{ scenario().explanation }}
+      </p>
+    </section>
+
+    <section class="feedback-section">
+      <h3>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="6"/>
+          <path d="m15 15 6 6"/>
+        </svg>
+
+        {{ indicatorTitle() }}
+      </h3>
+
+      <ul class="indicators-list">
+        @for (indicator of scenario().indicators; track $index) {
+          <li>
+            <span
+              class="indicator-icon"
+              aria-hidden="true"
+            >
+              @if (scenario().classification === 'suspicious') {
+                !
+              } @else {
+                ✓
+              }
+            </span>
+
+            <span>{{ indicator }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="recommendation-panel">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+
+      <div>
+        <h3>Conduta recomendada</h3>
+
+        <p data-testid="recommendation">
+          {{ scenario().recommendation }}
+        </p>
+      </div>
+    </section>
+
+    <p class="educational-note">
+      A classificação se refere ao contexto fictício apresentado.
+      Em situações reais, confirme a origem das comunicações
+      pelos canais oficiais antes de realizar qualquer ação.
+    </p>
+  </div>
+</section>
