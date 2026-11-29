@@ -367,3 +367,41 @@
     min-height: 130px;
   }
 }
+
+.training-persistence {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.training-persistence strong {
+  color: var(--text);
+}
+
+.training-persistence p {
+  margin: 6px 0;
+}
+
+.persistence-success strong {
+  color: var(--success);
+}
+
+.persistence-error strong {
+  color: var(--danger);
+}
+
+.persistence-retry {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--background);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

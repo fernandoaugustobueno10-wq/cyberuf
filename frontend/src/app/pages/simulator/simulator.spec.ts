@@ -1,3 +1,6 @@
+import { AuthSession } from '../../services/auth-session';
+import { TrainingApi } from '../../services/training-api';
+
 import {
   ComponentFixture,
   TestBed,
@@ -27,7 +30,21 @@ describe('Simulator', () => {
   }
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.overrideProvider(AuthSession, {
+      useValue: {
+        profile: () => null
+      }
+    });
+
+    TestBed.overrideProvider(TrainingApi, {
+      useValue: {
+        registrar: () => {
+          throw new Error('Visitante nao deve salvar no servidor.');
+        }
+      }
+    });
+
+TestBed.configureTestingModule({
       imports: [Simulator],
     }).compileComponents();
 

@@ -85,7 +85,7 @@ export class AuthApi {
     );
   }
 
-  private getCsrfToken(): Observable<string> {
+  getCsrfToken(): Observable<string> {
     return this.http.get<void>(
       '/api/auth/csrf',
       {

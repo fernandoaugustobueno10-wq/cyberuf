@@ -328,6 +328,65 @@
     [answers]="answers()"
     (restart)="resetSimulation()"
   ></app-simulation-results>
+
+    <section
+      class="training-persistence"
+      aria-label="Salvamento do treinamento"
+    >
+      @switch (saveStatus()) {
+
+        @case ('saving') {
+          <p role="status">
+            Salvando seu treinamento...
+          </p>
+        }
+
+        @case ('saved') {
+          <div class="persistence-success" role="status">
+            <strong>Treinamento salvo com sucesso!</strong>
+
+            <p>
+              Seu resultado foi registrado na plataforma.
+            </p>
+
+            @if (persistedResult(); as result) {
+              <small>
+                Pontuação confirmada pelo servidor:
+                {{ result.percentual }}%.
+              </small>
+            }
+          </div>
+        }
+
+        @case ('guest') {
+          <div>
+            <strong>Treinamento em modo visitante</strong>
+
+            <p>
+              Seu resultado está disponível nesta sessão,
+              mas não será armazenado no banco de dados.
+            </p>
+          </div>
+        }
+
+        @case ('error') {
+          <div class="persistence-error" role="alert">
+            <strong>Resultado ainda não confirmado</strong>
+
+            <p>{{ saveError() }}</p>
+
+            <button
+              type="button"
+              class="persistence-retry"
+              (click)="saveTraining()"
+            >
+              Tentar salvar novamente
+            </button>
+          </div>
+        }
+      }
+    </section>
+
 }
 
 <section class="security-notice">

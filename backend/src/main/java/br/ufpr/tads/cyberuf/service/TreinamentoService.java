@@ -32,6 +32,7 @@ public class TreinamentoService {
     @Transactional
     public TreinamentoResponse registrar(
         String email,
+        UUID usuarioEsperado,
         TreinamentoRequest request
     ) {
 
@@ -41,6 +42,12 @@ public class TreinamentoService {
                     HttpStatus.UNAUTHORIZED
                 )
             );
+
+        if (!usuario.getId().equals(usuarioEsperado)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT
+            );
+        }
 
         if (!"phishing-v1".equals(request.versao())) {
             throw new ResponseStatusException(

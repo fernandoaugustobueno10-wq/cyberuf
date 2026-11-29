@@ -1,6 +1,7 @@
 package br.ufpr.tads.cyberuf.controller;
 
 import java.security.Principal;
+import java.util.UUID;
 
 import jakarta.validation.Valid;
 
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -32,6 +34,7 @@ public class TreinamentoController {
     @PostMapping
     public ResponseEntity<TreinamentoResponse> registrar(
         Principal principal,
+        @RequestHeader("X-CyberUF-User") UUID usuarioEsperado,
         @Valid @RequestBody TreinamentoRequest request
     ) {
 
@@ -46,6 +49,7 @@ public class TreinamentoController {
             .body(
                 service.registrar(
                     principal.getName(),
+                    usuarioEsperado,
                     request
                 )
             );

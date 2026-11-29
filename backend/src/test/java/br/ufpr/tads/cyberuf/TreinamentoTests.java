@@ -233,6 +233,89 @@ class TreinamentoTests {
         assertEquals(0L, contarResultados());
     }
 
+    @Test
+    void deveBloquearContaDiferente() throws Exception {
+
+        autenticar();
+
+        var request = HttpRequest.newBuilder()
+            .uri(uri("/api/treinamentos"))
+            .timeout(Duration.ofSeconds(10))
+            .header("Content-Type", "application/json")
+            .header("X-CSRF-TOKEN", obterCsrf())
+            .header(
+                "X-CyberUF-User",
+                UUID.randomUUID().toString()
+            )
+            .POST(
+                HttpRequest.BodyPublishers.ofString(
+                    criarJson(10, false)
+                )
+            )
+            .build();
+
+        var response = client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
+
+        assertEquals(409, response.statusCode());
+        assertEquals(0L, contarResultados());
+    }
+
+    @Test
+    void deveBloquearDashboardSemAutenticacao()
+            throws Exception {
+
+        var request = HttpRequest.newBuilder()
+            .uri(uri("/api/dashboard/treinamentos"))
+            .timeout(Duration.ofSeconds(10))
+            .GET()
+            .build();
+
+        var response = client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
+
+        assertEquals(401, response.statusCode());
+    }
+
+    @Test
+    void devePermitirDashboardAutenticado()
+            throws Exception {
+
+        autenticar();
+
+        var request = HttpRequest.newBuilder()
+            .uri(uri("/api/dashboard/treinamentos"))
+            .timeout(Duration.ofSeconds(10))
+            .GET()
+            .build();
+
+        var response = client.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
+        );
+
+        assertEquals(200, response.statusCode());
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            response.body().contains("\"minimoParticipantes\"")
+        );
+
+        org.junit.jupiter.api.Assertions.assertFalse(
+            response.body().contains(email)
+        );
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+            response.headers()
+                .firstValue("Cache-Control")
+                .orElse("")
+                .contains("no-store")
+        );
+    }
+
     private long contarResultados() {
 
         return jdbc.queryForObject(
@@ -279,6 +362,7 @@ class TreinamentoTests {
 
         var builder = HttpRequest.newBuilder()
             .uri(uri("/api/treinamentos"))
+            .header("X-CyberUF-User", usuarioId.toString())
             .timeout(Duration.ofSeconds(10))
             .header(
                 "Content-Type",
